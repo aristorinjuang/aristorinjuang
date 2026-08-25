@@ -1,0 +1,15 @@
+{{- define "body"}}
+<div class="auth-page container">
+	<h1>{{t .Lang "ui.verify_email_title"}}</h1>
+	<div id="auth-error" class="auth-error alert alert--error" style="display:none"></div>
+	<div id="auth-success" class="auth-success alert alert--success" style="display:none">
+		<p>{{t .Lang "ui.email_verified"}}</p>
+		<p><a href="/login">{{t .Lang "ui.login_to_account"}}</a></p>
+	</div>
+	<div class="auth-links">
+		<p><a href="/login">{{t .Lang "ui.back_to_login"}}</a></p>
+	</div>
+</div>
+<script src="/static/verify-email.js"></script>
+<style>.auth-page{max-width:400px;margin:0 auto;padding:30px 10px}.auth-page h1{letter-spacing:2px}.alert{background:#393e46;border-radius:4px;margin:1em 0;padding:.75em 1em}.alert--error{color:#a94442}.alert--success{color:#3c763d}.auth-links{margin-top:1em}.auth-links a{color:#eee;text-decoration:none}.auth-links a:hover{color:#c0392b}</style>
+{{- end}}

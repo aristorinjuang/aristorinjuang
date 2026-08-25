@@ -1,0 +1,56 @@
+languages = ["en", "id"]
+
+[site_config]
+name = "Aristo Rinjuang"
+
+# The homepage archive is a single page listing every post (the old site had no
+# pagination). Homepage .Posts is capped at POSTS_PER_PAGE (max 100), so the
+# archive is rendered through a homepage_section whose internal limit caps at 1000.
+[[homepage_section]]
+post_type = "post"
+limit = 200
+
+[registration]
+enabled = false
+
+# Allow the default theme's third-party embeds through the built-in CSP.
+# GA4 gtag.js, Disqus (script + comment iframe), and the Webpushr SDK are
+# blocked by the Lesstruct default policy without these appends.
+[csp]
+script_src = [
+	"https://www.googletagmanager.com",
+	"https://aristorinjuang.disqus.com",
+	"https://*.disquscdn.com",
+	"https://cdn.webpushr.com",
+]
+connect_src = [
+	"https://www.google-analytics.com",
+	"https://*.google-analytics.com",
+	"https://analytics.google.com",
+	"https://*.analytics.google.com",
+	"https://stats.g.doubleclick.net",
+	"https://www.google.com",
+	"https://www.google.co.id",
+	"https://cdn.webpushr.com",
+	"https://api.webpushr.com",
+	"https://bot.webpushr.com",
+	"https://analytics.webpushr.com",
+	"https://links.services.disqus.com",
+	"wss://realtime.services.disqus.com",
+]
+frame_src = [
+	"https://disqus.com",
+	"https://*.disqus.com",
+]
+
+# Allow same-origin framing: the css / jquerysemantic-tabs posts embed their
+# own demo pages (/static/*) in <iframe>s. Replaces the default
+# frame-ancestors 'none' and switches X-Frame-Options to SAMEORIGIN.
+frame_ancestors = ["'self'"]
+
+[[post_type]]
+slug = "post"
+  [[post_type.system_fields]]
+  name = "Post Script"
+  slug = "post_script"
+  type = "textarea"

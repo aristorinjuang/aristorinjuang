@@ -1,0 +1,21 @@
+{{- define "body"}}
+<div class="auth-page container">
+	<h1>{{t .Lang "ui.login"}}</h1>
+	<div id="auth-error" class="auth-error alert alert--error" style="display:none"></div>
+	<form id="login-form" class="auth-form">
+		<label for="username">{{t .Lang "ui.username_or_email"}}</label>
+		<input type="text" id="username" name="username" class="form-control" required>
+		<label for="password">{{t .Lang "ui.password_label"}}</label>
+		<input type="password" id="password" name="password" class="form-control" autocomplete="current-password" required>
+		<button type="submit" class="btn">{{t .Lang "ui.login"}}</button>
+	</form>
+	<div class="auth-links">
+		{{- if .ShowRegister}}
+		<p><a href="/register">{{t .Lang "ui.create_account"}}</a></p>
+		{{- end}}
+		<p><a href="/forgot-password">{{t .Lang "ui.forgot_password_link"}}</a></p>
+	</div>
+</div>
+<script src="/static/auth.js"></script>
+<style>.auth-page{max-width:400px;margin:0 auto;padding:30px 10px}.auth-page h1{letter-spacing:2px}.auth-form label{display:block;font-size:.86em;letter-spacing:2px;margin:1em 0 .25em}.auth-form .form-control{background:#393e46;border:1px solid #393e46;border-radius:4px;box-sizing:border-box;color:#eee;padding:.5em .75em;width:100%}.auth-form .form-control:focus{border-color:#00adb5;outline:none}.auth-form .btn{background:#00adb5;border:none;border-radius:4px;color:#fff;cursor:pointer;margin-top:1em;padding:.5em 1.5em;transition:all .3s}.auth-form .btn:hover{opacity:.8}.alert{background:#393e46;border-radius:4px;margin:1em 0;padding:.75em 1em}.alert--error{color:#a94442}.alert--success{color:#3c763d}.auth-links{margin-top:1em}.auth-links a{color:#eee;text-decoration:none}.auth-links a:hover{color:#c0392b}</style>
+{{- end}}

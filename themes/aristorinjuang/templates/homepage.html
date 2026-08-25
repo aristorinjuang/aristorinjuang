@@ -1,0 +1,40 @@
+{{- define "body"}}
+{{- $posts := .Posts}}
+{{- range .Sections}}{{ $posts = .Posts }}{{- end}}
+<section id="home">
+	<div id="short">
+		<h1>Aristo Rinjuang</h1>
+		<h2>Software Engineer</h2>
+		<figure>
+			<img src="/static/images/aristorinjuang_18052019.jpg" alt="Aristo Rinjuang" height="718" width="1080">
+		</figure>
+		<a id="scroll" title="Scroll!" href="#long">
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 13l-7 7-7-7m14-8l-7 7-7-7" />
+			</svg>
+		</a>
+	</div>
+	<div id="long">
+		<div class="content">
+			<p>I was born on February 11th in Pontianak, Borneo. I got addicted to science and engineering. I love playing music, watching movies, and traveling in my free time.</p>
+			<p>I started my career in 2013 as a Web Developer in a Singapore web design and web development company, <a href="http://www.closelycoded.com/" target="_blank" rel="noopener noreferrer">Closely Coded</a>. Today, I'm a Staff Software Engineer at <a href="https://salt.id" target="_blank" rel="noopener noreferrer">SALT Indonesia</a>, a leading digital transformation in Jakarta, Indonesia.</p>
+			<p>How is using this website?</p>
+			<ul>
+				<li><code>Ctrl + F</code> or <code>Command + F</code> to search for articles.</li>
+				<li>Once you open an article, click my name in the footer to go to the homepage.</li>
+			</ul>
+			<p>If my articles, YouTube videos, or open-source projects on GitHub help you, consider supporting my work on <a href="https://github.com/sponsors/aristorinjuang" target="_blank" rel="noopener noreferrer">GitHub Sponsor</a>.</p>
+			<ul id="articles-list" class="plain">
+				{{- range $posts}}
+				<li>
+					<a href="/{{.Slug}}/">
+						<time datetime="{{.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.CreatedAt.Format "January 2, 2006"}}</time>
+						<span>{{.Title}}</span>
+					</a>
+				</li>
+				{{- end}}
+			</ul>
+		</div>
+	</div>
+</section>
+{{- end}}

@@ -1,0 +1,26 @@
+{{- define "body"}}
+<section id="page" class="content">
+	<h1>{{.TagName}}</h1>
+	<ul id="articles-list" class="plain">
+		{{- range .Posts}}
+		<li>
+			<a href="/{{.Slug}}/">
+				<time datetime="{{.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.CreatedAt.Format "January 2, 2006"}}</time>
+				<span>{{.Title}}</span>
+			</a>
+		</li>
+		{{- else}}
+		<li>
+			<p>No posts yet.</p>
+		</li>
+		{{- end}}
+	</ul>
+	{{- if or .HasPrev .HasNext}}
+	<p id="pagination-links">
+		{{- if .HasPrev}}<a rel="prev" href="{{.PrevURL}}">Previous</a>{{end}}
+		{{- if .HasNext}}<a rel="next" href="{{.NextURL}}">Next</a>{{end}}
+	</p>
+	<style>#pagination-links{letter-spacing:2px}#pagination-links a{text-decoration:none}#pagination-links a:not(:last-child){margin-right:2em}</style>
+	{{- end}}
+</section>
+{{- end}}
