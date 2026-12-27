@@ -54,3 +54,17 @@ slug = "post"
   name = "Post Script"
   slug = "post_script"
   type = "textarea"
+
+# ── Thumbnail Sizes ─────────────────────────────────────────────────
+# _large follows the 740px content column so body images fill it.
+[[thumbnail]]
+max_width = 64
+suffix = "_thumb"
+
+[[thumbnail]]
+max_width = 280
+suffix = "_medium"
+
+[[thumbnail]]
+max_width = 740
+suffix = "_large"
