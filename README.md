@@ -1,11 +1,65 @@
-# aristorinjuang.com — Lesstruct Theme & Site Config
+<h1 align="center">Aristo Rinjuang</h1>
+
+<p align="center">Software engineer · Go · TypeScript</p>
+
+<p align="center">
+  I build <a href="https://github.com/aristorinjuang/lesstruct">Lesstruct</a>, a Go CMS.
+  This repository is the Lesstruct theme and site configuration behind
+  <a href="https://aristorinjuang.com">aristorinjuang.com</a>.
+</p>
+
+<p align="center">
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white" alt="Go"></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript"></a>
+  <a href="https://github.com/aristorinjuang/lesstruct/releases"><img src="https://img.shields.io/github/v/release/aristorinjuang/lesstruct?label=Lesstruct&color=00adb5" alt="Lesstruct release"></a>
+  <a href="https://github.com/sponsors/aristorinjuang"><img src="https://img.shields.io/badge/Sponsor-&hearts;-ea4aaa?logo=GitHub&logoColor=white" alt="Sponsor me"></a>
+</p>
+
+## About
+
+Software engineer since 2013. Go for the back end, TypeScript for the front
+end. DDD and TDD. ThinkPad, Linux, and Neovim user.
+
+## What I build
+
+- **[Lesstruct](https://github.com/aristorinjuang/lesstruct)** — *Everything is
+  a module.* The Go CMS you can shrink, extend, and ship as one binary — for
+  humans and AI agents. MIT. [Docs](https://lesstruct.dev).
+- **[Agent skills](https://github.com/aristorinjuang/skills)** — `ddd`, `go`,
+  `qa`, and `pentest`: composable skills that carry a project from domain
+  modelling through implementation, testing, and security review. They work
+  with Claude Code, OpenCode, Cursor, Codex, and any Agent Skills-compatible
+  agent. Also standalone:
+  [ddd-agent-skill](https://github.com/aristorinjuang/ddd-agent-skill) and
+  [pentest-agent-skill](https://github.com/aristorinjuang/pentest-agent-skill).
+- **Smaller projects** —
+  [plantuml-editor](https://github.com/aristorinjuang/plantuml-editor)
+  (PlantUML in the browser),
+  [image-service](https://github.com/aristorinjuang/image-service)
+  (client-side image conversion),
+  [jira-clone](https://github.com/aristorinjuang/jira-clone), and
+  [lesstruct-custom-contact](https://github.com/aristorinjuang/lesstruct-custom-contact)
+  (a Lesstruct custom module demo).
+
+## Support my open-source work
+
+If Lesstruct, the agent skills, or my articles save you time, consider
+[sponsoring my work](https://github.com/sponsors/aristorinjuang) — it keeps
+Lesstruct's development, the skills, and the writing going.
+
+<p align="center"><a href="https://aristorinjuang.com">aristorinjuang.com</a> · <a href="mailto:contact@aristorinjuang.com">contact@aristorinjuang.com</a></p>
+
+---
+
+## About this repository — the aristorinjuang.com theme
 
 The custom theme and site configuration powering
 [aristorinjuang.com](https://aristorinjuang.com), built with
-[Lesstruct](https://lesstruct.dev) (a Go CMS/SSG engine).
+[Lesstruct](https://lesstruct.dev), a Go CMS/SSG engine.
 
-This repo is publishable as-is: all content, uploads, and credentials live in
-the Lesstruct data directory (gitignored). Only the theme + config are tracked.
+This repository is publishable as-is: all content, uploads, and credentials
+live in the Lesstruct data directory (gitignored). Only the theme + config are
+tracked.
 
 ## Repo layout
 
@@ -48,18 +102,20 @@ the Lesstruct data directory (gitignored). Only the theme + config are tracked.
 - **Crawler-safe og:image** — the fallback meta is an absolute URL, since
   social crawlers don't resolve relative ones
 
-## Usage
+## How this site is built
 
-Run inside a [Lesstruct](https://lesstruct.dev) project:
+Lesstruct loads the theme from `themes/aristorinjuang/` (pointed at with
+`THEME_DIR`) and reads `config.toml` from the project root. The static site is
+generated with:
 
-1. Clone this repo as `themes/aristorinjuang` (or set `THEME_DIR`)
-2. Point the engine at `config.toml`
-3. Generate the static site: `lesstruct-cli ssg --extract-dir _build`
+    lesstruct-cli ssg --extract-dir _build
+
+Want a similar setup for your own site? Start from the
+[Lesstruct theme development docs](https://lesstruct.dev/docs/theme-development/).
 
 ## License
 
-© Aristo Rinjuang. All rights reserved.
-
-This repository is published for inspiration and education — you're welcome
-to read and learn from how the theme and configuration are put together, but
-the code and assets are not licensed for reuse or redistribution.
+© Aristo Rinjuang. All rights reserved — see [LICENSE](LICENSE). This
+repository is published for inspiration and education: you're welcome to read
+and learn from how the theme and configuration are put together, but the code
+and assets are not licensed for reuse or redistribution.
